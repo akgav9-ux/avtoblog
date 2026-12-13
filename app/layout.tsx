@@ -6,6 +6,7 @@ const description =
   "Каталог автосалонов России и полезные материалы о выборе, покупке и эксплуатации автомобилей.";
 
 export const metadata: Metadata = {
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: {
     default: "АвтоБлог — автосалоны и полезные материалы об автомобилях",
     template: "%s | АвтоБлог",
