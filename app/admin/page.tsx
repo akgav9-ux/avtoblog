@@ -68,6 +68,7 @@ export default async function AdminDashboardPage() {
                     </div>
                     <h3 className="mt-2 truncate text-base font-extrabold text-ink-900">{article.title}</h3>
                     <p className="mt-1 text-xs text-muted-500">/{article.slug} · обновлено {new Date(article.updated_at).toLocaleDateString("ru-RU")}</p>
+                    {article.vk_publish_error && <p className="mt-1 text-xs text-rose-600">VK: {article.vk_publish_error}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
                     <Link href={`/admin/articles/${article.id}/edit`} className="rounded-lg border border-line px-3 py-2 text-sm font-bold text-ink-700 hover:bg-slate-50">Редактировать</Link>
