@@ -11,77 +11,128 @@ import Footer from "./components/Footer";
 import { brandOptions, cityOptions, dealers, regionOptions } from "./data";
 
 export default function App() {
+  const [region, setRegion] = useState("");
+  const [city, setCity] = useState("");
   const [brand, setBrand] = useState("Любая марка");
+  const [hasSearched, setHasSearched] = useState(false);
 
   const visibleDealers = useMemo(
-    () => (brand === "Любая марка" ? dealers : dealers.filter((d) => d.brand === brand)),
-    [brand],
+    () =>
+      dealers.filter((dealer) => {
+        const matchesRegion = !region || dealer.region === region;
+        const matchesCity = !city || dealer.city === city;
+        const matchesBrand = brand === "Любая марка" || dealer.brand === brand;
+        return matchesRegion && matchesCity && matchesBrand;
+      }),
+    [region, city, brand],
   );
 
-  const pickBrand = (b: string) => {
-    setBrand(b);
+  const runSearch = () => {
+    setHasSearched(true);
     document.getElementById("dealers")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const pickBrand = (value: string) => {
+    setBrand(value);
+    setHasSearched(true);
+    document.getElementById("dealers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const pickRegion = (value: string) => {
+    setRegion(value);
+    setCity("");
+    setHasSearched(true);
+    document.getElementById("dealers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const clearFilters = () => {
+    setRegion("");
+    setCity("");
+    setBrand("Любая марка");
+    setHasSearched(false);
+  };
+
   return (
-    <div className="min-h-screen bg-page">
+    <div id="top" className="min-h-screen bg-page">
       <Header />
 
       <Hero
+        region={region}
+        city={city}
         brand={brand}
+        onRegion={setRegion}
+        onCity={setCity}
         onBrand={setBrand}
-        onSearch={pickBrand}
+        onSearch={runSearch}
         regionOptions={regionOptions}
         cityOptions={cityOptions}
         brandOptions={brandOptions}
       />
 
       <main className="mx-auto w-full max-w-[1280px] px-6 pb-16">
-        <BrandsRow onPick={pickBrand} />
+        <div id="brands">
+          <BrandsRow onPick={pickBrand} />
+        </div>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
           <div className="min-w-0">
             <section id="dealers" className="scroll-mt-24">
-              <div className="mb-5 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="h-7 w-1.5 rounded-full bg-brand-500" />
                   <h2 className="text-[24px] font-extrabold tracking-tight text-ink-900">
-                    Популярные автосалоны
+                    {hasSearched ? "Результаты поиска" : "Популярные автосалоны"}
                   </h2>
-                  {brand !== "Любая марка" && (
+                  {hasSearched && (
                     <button
-                      onClick={() => setBrand("Любая марка")}
+                      type="button"
+                      onClick={clearFilters}
                       className="flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-[12.5px] font-extrabold text-brand-600 transition hover:bg-brand-100"
                     >
-                      {brand} <X size={13} strokeWidth={3} />
+                      Сбросить фильтры <X size={13} strokeWidth={3} />
                     </button>
                   )}
                 </div>
-                <a
-                  href="#dealers"
-                  className="flex shrink-0 items-center gap-1 text-[14.5px] font-extrabold text-brand-500 transition hover:text-brand-600"
-                >
-                  Все автосалоны
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
+                <span className="text-[13px] font-semibold text-muted-500">
+                  Найдено: {visibleDealers.length}
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {visibleDealers.map((d) => (
-                  <DealerCard key={d.name} dealer={d} />
-                ))}
-              </div>
+              {visibleDealers.length > 0 ? (
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {visibleDealers.map((dealer) => (
+                    <DealerCard key={dealer.name} dealer={dealer} />
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-line bg-white px-6 py-12 text-center">
+                  <h3 className="text-lg font-extrabold text-ink-900">Пока нет подходящих автосалонов</h3>
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-500">
+                    Каталог наполняется. Попробуйте изменить город, регион или марку автомобиля.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="mt-5 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-600"
+                  >
+                    Показать все примеры
+                  </button>
+                </div>
+              )}
+              <p className="mt-4 text-xs leading-relaxed text-muted-400">
+                Сейчас в каталоге размещены демонстрационные карточки. Адреса, телефоны и рейтинги реальных дилеров будут добавляться после проверки.
+              </p>
             </section>
 
-            <section className="mt-11">
-              <SectionTitle title="Новости и обзоры автомобилей" link="Все новости" />
+            <section id="news" className="mt-11 scroll-mt-24">
+              <SectionTitle title="Полезные материалы об автомобилях" link="К материалам" />
               <NewsSection />
             </section>
           </div>
 
-          <Sidebar />
+          <div id="regions" className="scroll-mt-24">
+            <Sidebar onPickRegion={pickRegion} />
+          </div>
         </div>
       </main>
 
