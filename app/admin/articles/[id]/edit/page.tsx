@@ -26,7 +26,7 @@ export default async function EditArticlePage({ params }: Props) {
       <div className="mx-auto max-w-4xl">
         <Link href="/admin" className="text-sm font-bold text-brand-600 hover:text-brand-700">← К списку статей</Link>
         <h1 className="mt-6 text-3xl font-extrabold text-ink-900">Редактирование статьи</h1>
-        <p className="mt-2 text-sm text-muted-500">Изменения сохраняются в базе данных. Публикация в VK выполняется отдельно из списка материалов.</p>
+        <p className="mt-2 text-sm text-muted-500">Изменения сохраняются в базе данных. Можно отправить анонс в VK сразу при публикации или отдельно из списка материалов.</p>
         <ArticleEditor initial={article as {
           id: string; title: string; slug: string; excerpt: string; category: string;
           cover_image_url: string | null; content_md: string; status: "draft" | "published"; vk_post_id: number | null;
