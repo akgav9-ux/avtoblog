@@ -13,6 +13,7 @@ type ArticleDraft = {
   cover_image_url: string | null;
   content_md: string;
   status: "draft" | "published";
+  vk_post_id?: number | null;
 };
 
 const transliteration: Record<string, string> = {
@@ -35,6 +36,7 @@ export default function ArticleEditor({ initial }: { initial?: ArticleDraft }) {
   const [coverImageUrl, setCoverImageUrl] = useState(initial?.cover_image_url ?? "");
   const [content, setContent] = useState(initial?.content_md ?? "");
   const [status, setStatus] = useState<"draft" | "published">(initial?.status ?? "draft");
+  const [publishToVk, setPublishToVk] = useState(!initial?.vk_post_id);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -86,11 +88,21 @@ export default function ArticleEditor({ initial }: { initial?: ArticleDraft }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const data = (await response.json()) as { error?: string };
+    const data = (await response.json()) as { error?: string; id?: string };
     if (!response.ok) {
       setError(data.error || "Не удалось сохранить статью.");
       setSaving(false);
       return;
+    }
+    const articleId = initial?.id ?? data.id;
+    if (status === "published" && publishToVk && articleId) {
+      const vkResponse = await fetch(`/api/admin/articles/${articleId}/publish-vk`, { method: "POST" });
+      const vkData = (await vkResponse.json()) as { error?: string };
+      if (!vkResponse.ok) {
+        setError(`На сайте сохранено, но публикация в VK не удалась: ${vkData.error || "проверьте настройки VK"}`);
+        setSaving(false);
+        return;
+      }
     }
     router.push("/admin");
     router.refresh();
@@ -132,6 +144,12 @@ export default function ArticleEditor({ initial }: { initial?: ArticleDraft }) {
             <option value="draft">Черновик</option>
             <option value="published">Опубликовать на сайте</option>
           </select>
+          {status === "published" && !initial?.vk_post_id && (
+            <label className="mt-3 flex items-start gap-2 text-sm text-ink-700">
+              <input type="checkbox" checked={publishToVk} onChange={(event) => setPublishToVk(event.target.checked)} className="mt-0.5 h-4 w-4 accent-blue-600" />
+              <span>После публикации на сайте отправить анонс статьи в сообщество VK</span>
+            </label>
+          )}
         </label>
       </div>
 
