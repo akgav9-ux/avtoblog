@@ -35,6 +35,7 @@ export async function PATCH(request: NextRequest, { params }: Props) {
   if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
 
   const { data: current } = await context.supabase.from("articles").select("published_at").eq("id", id).maybeSingle();
+  if (!current) return NextResponse.json({ error: "Статья не найдена." }, { status: 404 });
   const status = payload.status ?? "draft";
   const { error } = await context.supabase
     .from("articles")
