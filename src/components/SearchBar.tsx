@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Search, type LucideIcon } from "lucide-react";
 
 type SearchSelectProps = {
@@ -7,7 +7,7 @@ type SearchSelectProps = {
   placeholder: string;
   value: string;
   options: string[];
-  onChange: (v: string) => void;
+  onChange: (value: string) => void;
 };
 
 function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange }: SearchSelectProps) {
@@ -15,8 +15,8 @@ function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    const handler = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
@@ -26,7 +26,9 @@ function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange
     <div ref={ref} className="relative min-w-0 flex-1">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        onClick={() => setOpen((current) => !current)}
         className="flex h-full w-full items-center gap-3 px-4 py-2.5 text-left"
       >
         <Icon size={22} strokeWidth={1.8} className="shrink-0 text-muted-400" />
@@ -43,20 +45,26 @@ function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-2 max-h-64 overflow-auto rounded-xl border border-line bg-white py-1.5 shadow-xl shadow-slate-900/10">
-          {options.map((opt) => (
+        <div
+          role="listbox"
+          aria-label={label}
+          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-64 overflow-auto rounded-xl border border-line bg-white py-1.5 shadow-xl shadow-slate-900/10"
+        >
+          {options.map((option, index) => (
             <button
-              key={opt}
+              key={option || `all-${index}`}
               type="button"
+              role="option"
+              aria-selected={option === value}
               onClick={() => {
-                onChange(opt);
+                onChange(option);
                 setOpen(false);
               }}
               className={`block w-full px-4 py-2 text-left text-[14px] transition hover:bg-brand-50 ${
-                opt === value ? "font-bold text-brand-600" : "text-ink-700"
+                option === value ? "font-bold text-brand-600" : "text-ink-700"
               }`}
             >
-              {opt}
+              {option || placeholder}
             </button>
           ))}
         </div>
@@ -69,9 +77,9 @@ type SearchBarProps = {
   region: string;
   city: string;
   brand: string;
-  onRegion: (v: string) => void;
-  onCity: (v: string) => void;
-  onBrand: (v: string) => void;
+  onRegion: (value: string) => void;
+  onCity: (value: string) => void;
+  onBrand: (value: string) => void;
   onSubmit: () => void;
   regionOptions: string[];
   cityOptions: string[];
@@ -79,11 +87,11 @@ type SearchBarProps = {
   icons: { region: LucideIcon; city: LucideIcon; car: LucideIcon };
 };
 
-export default function SearchBar(props: SearchBarProps & { children?: ReactNode }) {
+export default function SearchBar(props: SearchBarProps) {
   return (
     <form
-      onSubmit={(e) => {
-        e.preventDefault();
+      onSubmit={(event) => {
+        event.preventDefault();
         props.onSubmit();
       }}
       className="flex flex-col gap-2 rounded-[20px] border border-white bg-white p-2 shadow-[0_16px_44px_rgba(23,64,128,0.14)] md:flex-row md:items-stretch md:gap-0"
@@ -91,18 +99,18 @@ export default function SearchBar(props: SearchBarProps & { children?: ReactNode
       <SearchSelect
         icon={props.icons.region}
         label="Регион"
-        placeholder="Выберите регион"
+        placeholder="Любой регион"
         value={props.region}
-        options={props.regionOptions}
+        options={["", ...props.regionOptions]}
         onChange={props.onRegion}
       />
       <div className="hidden w-px shrink-0 bg-line md:my-2.5 md:block" />
       <SearchSelect
         icon={props.icons.city}
         label="Город"
-        placeholder="Выберите город"
+        placeholder="Любой город"
         value={props.city}
-        options={props.cityOptions}
+        options={["", ...props.cityOptions]}
         onChange={props.onCity}
       />
       <div className="hidden w-px shrink-0 bg-line md:my-2.5 md:block" />
