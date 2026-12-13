@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Search, type LucideIcon } from "lucide-react";
 
 type SearchSelectProps = {
@@ -50,9 +50,9 @@ function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange
           aria-label={label}
           className="absolute left-0 right-0 top-full z-40 mt-2 max-h-64 overflow-auto rounded-xl border border-line bg-white py-1.5 shadow-xl shadow-slate-900/10"
         >
-          {options.map((option) => (
+          {options.map((option, index) => (
             <button
-              key={option}
+              key={option || `all-${index}`}
               type="button"
               role="option"
               aria-selected={option === value}
@@ -64,7 +64,7 @@ function SearchSelect({ icon: Icon, label, placeholder, value, options, onChange
                 option === value ? "font-bold text-brand-600" : "text-ink-700"
               }`}
             >
-              {option}
+              {option || placeholder}
             </button>
           ))}
         </div>
@@ -87,7 +87,7 @@ type SearchBarProps = {
   icons: { region: LucideIcon; city: LucideIcon; car: LucideIcon };
 };
 
-export default function SearchBar(props: SearchBarProps & { children?: ReactNode }) {
+export default function SearchBar(props: SearchBarProps) {
   return (
     <form
       onSubmit={(event) => {
