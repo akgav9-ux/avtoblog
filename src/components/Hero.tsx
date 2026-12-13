@@ -1,26 +1,37 @@
-import { useState } from "react";
-import { MapPin, Building2, CarFront } from "lucide-react";
 import SearchBar from "./SearchBar";
 import { heroImg } from "../data";
+import { MapPin, Building2, CarFront } from "lucide-react";
 
 type HeroProps = {
-  onSearch: (brand: string) => void;
+  region: string;
+  city: string;
+  brand: string;
+  onRegion: (value: string) => void;
+  onCity: (value: string) => void;
+  onBrand: (value: string) => void;
+  onSearch: () => void;
   regionOptions: string[];
   cityOptions: string[];
   brandOptions: string[];
-  brand: string;
-  onBrand: (v: string) => void;
 };
 
-export default function Hero({ onSearch, regionOptions, cityOptions, brandOptions, brand, onBrand }: HeroProps) {
-  const [region, setRegion] = useState("");
-  const [city, setCity] = useState("");
-
+export default function Hero({
+  region,
+  city,
+  brand,
+  onRegion,
+  onCity,
+  onBrand,
+  onSearch,
+  regionOptions,
+  cityOptions,
+  brandOptions,
+}: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#e9f2fe]">
+    <section className="relative overflow-visible bg-[#e9f2fe]">
       <img
         src={heroImg}
-        alt="Синий автомобиль на фоне вечернего города"
+        alt="Автомобиль на фоне вечернего города"
         className="absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_center] md:w-[68%]"
       />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#e9f2fe_0%,#e9f2fe_34%,rgba(233,242,254,0.82)_52%,rgba(233,242,254,0.15)_74%,rgba(233,242,254,0)_88%)]" />
@@ -39,7 +50,7 @@ export default function Hero({ onSearch, regionOptions, cityOptions, brandOption
         </h1>
 
         <p className="mt-4 max-w-[470px] text-[16.5px] leading-relaxed text-[#4c5c78]">
-          Каталог автосалонов России с контактами, адресами и актуальными предложениями
+          Каталог автосалонов России с адресами, контактами и полезной информацией для выбора автомобиля
         </p>
 
         <div className="mt-7 max-w-[980px]">
@@ -47,10 +58,10 @@ export default function Hero({ onSearch, regionOptions, cityOptions, brandOption
             region={region}
             city={city}
             brand={brand}
-            onRegion={setRegion}
-            onCity={setCity}
+            onRegion={onRegion}
+            onCity={onCity}
             onBrand={onBrand}
-            onSubmit={() => onSearch(brand)}
+            onSubmit={onSearch}
             regionOptions={regionOptions}
             cityOptions={cityOptions}
             brandOptions={brandOptions}
