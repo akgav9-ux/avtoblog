@@ -9,8 +9,7 @@ export default function SectionTitle({ title, link }: { title: string; link?: st
       </div>
       {link && (
         <a
-          href="#"
-          onClick={(e) => e.preventDefault()}
+          href="#news"
           className="flex shrink-0 items-center gap-1 text-[14.5px] font-extrabold text-brand-500 transition hover:text-brand-600"
         >
           {link} <ArrowRight size={16} strokeWidth={2.5} />
