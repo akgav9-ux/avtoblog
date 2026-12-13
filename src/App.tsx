@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 import Header from "./components/Header";
