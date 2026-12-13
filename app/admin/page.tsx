@@ -24,7 +24,7 @@ export default async function AdminDashboardPage() {
 
   const { data: articles, error } = await context.supabase
     .from("articles")
-    .select("id, slug, title, status, published_at, vk_post_id, vk_published_at, updated_at")
+    .select("id, slug, title, status, published_at, vk_post_id, vk_published_at, vk_publish_error, updated_at")
     .order("updated_at", { ascending: false });
 
   return (
@@ -64,7 +64,7 @@ export default async function AdminDashboardPage() {
                       <span className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold ${article.status === "published" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
                         {article.status === "published" ? "На сайте" : "Черновик"}
                       </span>
-                      <span className="text-xs text-muted-400">{article.vk_post_id ? "VK опубликован" : "VK не опубликован"}</span>
+                      <span className="text-xs text-muted-400">{article.vk_post_id ? "VK опубликован" : article.vk_publish_error ? "Ошибка VK" : "VK не опубликован"}</span>
                     </div>
                     <h3 className="mt-2 truncate text-base font-extrabold text-ink-900">{article.title}</h3>
                     <p className="mt-1 text-xs text-muted-500">/{article.slug} · обновлено {new Date(article.updated_at).toLocaleDateString("ru-RU")}</p>
