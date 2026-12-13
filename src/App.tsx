@@ -60,7 +60,7 @@ export default function App() {
         region={region}
         city={city}
         brand={brand}
-        onRegion={setRegion}
+        onRegion={pickRegion}
         onCity={setCity}
         onBrand={setBrand}
         onSearch={runSearch}
