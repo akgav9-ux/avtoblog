@@ -18,12 +18,13 @@ export async function POST(_request: NextRequest, { params }: Props) {
   const { id } = await params;
   const { data: article, error: articleError } = await context.supabase
     .from("articles")
-    .select("title, slug, excerpt, status, cover_image_url")
+    .select("title, slug, excerpt, status, cover_image_url, vk_post_id")
     .eq("id", id)
     .maybeSingle();
 
   if (articleError || !article) return NextResponse.json({ error: "Статья не найдена." }, { status: 404 });
   if (article.status !== "published") return NextResponse.json({ error: "Сначала опубликуйте статью на сайте." }, { status: 400 });
+  if (article.vk_post_id) return NextResponse.json({ error: "Эта статья уже опубликована в VK." }, { status: 409 });
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://avtoblog.layero.app").replace(/\/$/, "");
   const articleUrl = `${siteUrl}/blog/${article.slug}`;
