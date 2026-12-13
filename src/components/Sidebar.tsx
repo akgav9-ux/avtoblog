@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { blogPost, regions } from "../data";
 
@@ -32,7 +33,7 @@ export default function Sidebar({ onPickRegion }: { onPickRegion: (region: strin
           <h3 className="text-[17px] font-extrabold text-ink-900">Читать в блоге</h3>
         </div>
 
-        <a href="#news" className="group mt-4 flex items-center gap-3.5">
+        <Link href={`/blog/${blogPost.slug}`} className="group mt-4 flex items-center gap-3.5">
           <img
             src={blogPost.img}
             alt=""
@@ -47,7 +48,7 @@ export default function Sidebar({ onPickRegion }: { onPickRegion: (region: strin
               Смотреть материалы <ArrowRight size={13} />
             </span>
           </div>
-        </a>
+        </Link>
       </div>
     </aside>
   );
