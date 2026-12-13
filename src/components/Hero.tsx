@@ -28,7 +28,7 @@ export default function Hero({
   brandOptions,
 }: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#e9f2fe]">
+    <section className="relative overflow-visible bg-[#e9f2fe]">
       <img
         src={heroImg}
         alt="Автомобиль на фоне вечернего города"
