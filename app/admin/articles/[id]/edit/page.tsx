@@ -15,7 +15,7 @@ export default async function EditArticlePage({ params }: Props) {
 
   const { data: article } = await context.supabase
     .from("articles")
-    .select("id, title, slug, excerpt, category, cover_image_url, content_md, status")
+    .select("id, title, slug, excerpt, category, cover_image_url, content_md, status, vk_post_id")
     .eq("id", id)
     .maybeSingle();
 
@@ -29,7 +29,7 @@ export default async function EditArticlePage({ params }: Props) {
         <p className="mt-2 text-sm text-muted-500">Изменения сохраняются в базе данных. Публикация в VK выполняется отдельно из списка материалов.</p>
         <ArticleEditor initial={article as {
           id: string; title: string; slug: string; excerpt: string; category: string;
-          cover_image_url: string | null; content_md: string; status: "draft" | "published";
+          cover_image_url: string | null; content_md: string; status: "draft" | "published"; vk_post_id: number | null;
         }} />
       </div>
     </main>
