@@ -3,7 +3,7 @@ import "../src/index.css";
 
 const siteName = "АвтоБлог";
 const description =
-  "Каталог автосалонов России и полезные материалы о выборе, покупке и эксплуатации автомобилей.";
+  "Автомобильный каталог России с поиском по регионам, городам, районам и маркам. Проверенные автосалоны и редакционные материалы.";
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
