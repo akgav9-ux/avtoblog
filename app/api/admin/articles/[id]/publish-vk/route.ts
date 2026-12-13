@@ -53,10 +53,13 @@ export async function POST(_request: NextRequest, { params }: Props) {
   }
 
   const postId = result.response.post_id;
-  await context.supabase
+  const { error: saveError } = await context.supabase
     .from("articles")
     .update({ vk_post_id: postId, vk_published_at: new Date().toISOString(), vk_publish_error: null })
     .eq("id", id);
 
+  if (saveError) {
+    return NextResponse.json({ error: "VK создал запись, но не удалось сохранить её ID. Не нажимайте публикацию повторно; проверьте стену сообщества." }, { status: 500 });
+  }
   return NextResponse.json({ ok: true, postId });
 }
