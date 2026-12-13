@@ -34,18 +34,18 @@ export const dealers: Dealer[] = [
   },
 ];
 
-export const regions: { name: string; count: number }[] = [
-  { name: "Москва и область", count: 124 },
-  { name: "Санкт-Петербург", count: 98 },
-  { name: "Краснодарский край", count: 87 },
-  { name: "Свердловская область", count: 76 },
-  { name: "Ростовская область", count: 72 },
-  { name: "Татарстан", count: 65 },
-  { name: "Башкортостан", count: 62 },
-  { name: "Челябинская область", count: 59 },
-  { name: "Красноярский край", count: 52 },
-  { name: "Нижегородская область", count: 49 },
-];
+export const regions = [
+  "Москва и область",
+  "Санкт-Петербург",
+  "Краснодарский край",
+  "Свердловская область",
+  "Ростовская область",
+  "Татарстан",
+  "Башкортостан",
+  "Челябинская область",
+  "Красноярский край",
+  "Нижегородская область",
+].map((name) => ({ name }));
 
 export const regionOptions = regions.map((region) => region.name);
 
@@ -80,27 +80,32 @@ export type NewsItem = {
   title: string;
   category: string;
   img: string;
+  slug: string;
 };
 
 export const news: NewsItem[] = [
   {
-    title: "Как выбрать первый автомобиль: на что обратить внимание",
+    title: "Как выбрать первый автомобиль: понятный план для начинающего водителя",
     category: "Советы",
+    slug: "kak-vybrat-pervyy-avtomobil",
     img: "https://images.pexels.com/photos/5054158/pexels-photo-5054158.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400",
   },
   {
     title: "Что проверить перед покупкой автомобиля с пробегом",
     category: "Покупка авто",
+    slug: "proverka-avtomobilya-s-probegom",
     img: "https://images.pexels.com/photos/35899084/pexels-photo-35899084.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400",
   },
   {
-    title: "Семейный автомобиль: важные критерии выбора",
+    title: "Семейный автомобиль: какие критерии действительно важны",
     category: "Обзоры",
+    slug: "semeynyy-avtomobil-kriterii-vybora",
     img: "https://images.pexels.com/photos/17355366/pexels-photo-17355366.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400",
   },
   {
     title: "Как подготовить автомобиль к дальней поездке",
     category: "Полезное",
+    slug: "podgotovka-avtomobilya-k-dalney-poezdke",
     img: "https://images.pexels.com/photos/28996519/pexels-photo-28996519.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400",
   },
 ];
@@ -110,5 +115,6 @@ export const heroImg =
 
 export const blogPost = {
   title: "Как выбрать автомобиль и не переплатить",
+  slug: "kak-vybrat-pervyy-avtomobil",
   img: "https://images.pexels.com/photos/12882895/pexels-photo-12882895.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=240",
 };
