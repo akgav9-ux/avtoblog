@@ -38,9 +38,13 @@ export default function App() {
     document.getElementById("dealers")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const pickRegion = (value: string) => {
+  const changeRegion = (value: string) => {
     setRegion(value);
     setCity("");
+  };
+
+  const pickRegion = (value: string) => {
+    changeRegion(value);
     setHasSearched(true);
     document.getElementById("dealers")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -60,7 +64,7 @@ export default function App() {
         region={region}
         city={city}
         brand={brand}
-        onRegion={pickRegion}
+        onRegion={changeRegion}
         onCity={setCity}
         onBrand={setBrand}
         onSearch={runSearch}
