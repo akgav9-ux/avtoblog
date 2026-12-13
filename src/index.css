@@ -1,0 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #dbe9fe;
+  --color-brand-200: #bcd7fd;
+  --color-brand-300: #8ec0fb;
+  --color-brand-400: #5aa1f8;
+  --color-brand-500: #2b7cf6;
+  --color-brand-600: #1a66ea;
+  --color-brand-700: #1553c9;
+
+  --color-ink-900: #0d1b3e;
+  --color-ink-800: #16264d;
+  --color-ink-700: #2c3d61;
+
+  --color-muted-500: #64748f;
+  --color-muted-400: #8a97ad;
+
+  --color-line: #e6eef9;
+  --color-page: #f5f9ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-page font-sans text-ink-800 antialiased;
+}
