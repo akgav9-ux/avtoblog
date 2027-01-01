@@ -10,8 +10,7 @@ const starterSlugs = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  if (!siteUrl) return [];
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://avtoblog.layero.app").replace(/\/$/, "");
 
   const lastModified = new Date("2027-01-01T00:00:00.000Z");
   const entries: MetadataRoute.Sitemap = [
