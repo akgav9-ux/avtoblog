@@ -14,7 +14,7 @@
 
 ## Переменные окружения
 
-- `NEXT_PUBLIC_SITE_URL` — `https://avtoblog.layero.app` до покупки домена; после покупки заменить на основной домен.
+- `NEXT_PUBLIC_SITE_URL` — по умолчанию используется `https://avtoblog.layero.app`; задайте переменную, если подключаете собственный домен.
 - `NEXT_PUBLIC_SUPABASE_URL` — Project URL из Supabase.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Publishable key из Supabase.
 - `VK_GROUP_ID` — числовой ID сообщества VK без знака минус.
