@@ -1,16 +1,5 @@
 import { useState } from "react";
-import {
-  Home,
-  CarFront,
-  Newspaper,
-  Compass,
-  Gauge,
-  ShieldCheck,
-  LayoutGrid,
-  Menu,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { Home, CarFront, Newspaper, MapPin, LayoutGrid, Menu, X, type LucideIcon } from "lucide-react";
 import Logo from "./Logo";
 
 type NavItem = {
@@ -23,11 +12,9 @@ type NavItem = {
 const nav: NavItem[] = [
   { label: "Главная", icon: Home, href: "#top", active: true },
   { label: "Автосалоны", icon: CarFront, href: "#dealers" },
-  { label: "Новости", icon: Newspaper, href: "#news" },
-  { label: "Обзоры", icon: Compass, href: "#news" },
-  { label: "Тест-драйвы", icon: Gauge, href: "#news" },
-  { label: "Советы", icon: ShieldCheck, href: "#news" },
-  { label: "Каталог", icon: LayoutGrid, href: "#brands" },
+  { label: "Марки", icon: LayoutGrid, href: "#brands" },
+  { label: "Регионы", icon: MapPin, href: "#regions" },
+  { label: "Журнал", icon: Newspaper, href: "/blog" },
 ];
 
 export default function Header() {
