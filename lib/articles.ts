@@ -132,8 +132,11 @@ export async function getPublishedArticles(): Promise<PublishedArticle[]> {
     .select("id, slug, title, excerpt, category, cover_image_url, content_md, published_at, updated_at")
     .eq("status", "published")
     .order("published_at", { ascending: false });
-  if (error || !data || data.length === 0) return starterArticles;
-  return data as PublishedArticle[];
+  if (error || !data) return starterArticles;
+  const published = data as PublishedArticle[];
+  const publishedSlugs = new Set(published.map((article) => article.slug));
+  return [...published, ...starterArticles.filter((article) => !publishedSlugs.has(article.slug))]
+    .sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? ""));
 }
 
 export async function getPublishedArticleBySlug(slug: string): Promise<PublishedArticle | null> {
